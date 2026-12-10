@@ -9,6 +9,22 @@ produce the pretraining advantage.
 
 ---
 
+## Results at a glance
+
+Eleven experiments, 291 training runs, each with its prediction written down before launch
+([full report](FINAL_REPORT.md)).
+
+| Finding | Number |
+|---|---|
+| Pretraining roughly halves the one-step error | 0.150 from scratch, 0.076 to 0.087 fine-tuned |
+| Over 20-step rollouts it does the opposite | fine-tuned models drift 51 to 123% more than scratch |
+| Closeness of the pretraining data to the target mattered more than its volume or variety | zero-shot error 0.080 to 0.089 against 0.184 to 0.190 |
+| Predicting vorticity and deriving u, v, p from it gives divergence-free fields | 20-step error 13% lower |
+
+These are small-scale results on one flow family (2-D Kolmogorov flow), not a claim about Aurora itself.
+
+---
+
 ## The question
 
 Aurora reports that its pretrained model **beats training from scratch by 25%**. The paper cannot
@@ -158,7 +174,7 @@ the default macOS location. The builder checks image loading before replacing th
 
 ## Status
 
-**Complete.** All twelve stages and all nine experiments have their results. The final report is
+**Complete.** All twelve stages and all eleven experiments have their results. The final report is
 [`FINAL_REPORT.md`](FINAL_REPORT.md) ([PDF](FINAL_REPORT.pdf)).
 * **Met:** stages 1, 3, 5, 6, 7, 8, 11 and 12 met their acceptance tests. Three more are met after
   follow-ups, and missed earlier:
